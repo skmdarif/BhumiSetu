@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BhumiSetu v1.0.0 — Your Bridge to Banglarbhumi | Official Dashboard &amp; 24/7 Support</title>
+  <title>BhumiSetu v1.0.0 — Your Bridge to Banglarbhumi | Dashboard, Updates &amp; Support</title>
   <link rel="icon" type="image/png" href="assets/icon128.png">
   <style>
     :root {
@@ -51,66 +51,93 @@
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; }
     .brand img { width: 38px; height: 38px; border-radius: 9px; border: 1.5px solid var(--cyan); }
     .nav-links { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
-    .nav-links a { color: #dbe8f8; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .nav-links a { color: #dbe8f8; text-decoration: none; font-weight: 700; font-size: 13.5px; }
     .nav-links a:hover { color: var(--gold); }
-    .pill-247 {
+    .pill-hours {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 6px 13px; border-radius: 999px;
       background: #0d3b2b; border: 1px solid #4ade80; color: #bbf7d0;
-      font-size: 12.5px; font-weight: 800;
+      font-size: 12px; font-weight: 800;
     }
     .dot-green { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }
 
     .hero {
       background: radial-gradient(circle at top right, #0d3985 0%, #04153b 70%);
       color: #e4ecf6;
-      padding: 36px 24px;
+      padding: 32px 24px 36px;
       border-bottom: 3px solid var(--cyan);
     }
-    .hero-inner {
-      max-width: 1140px; margin: 0 auto;
+    .hero-inner { max-width: 1140px; margin: 0 auto; }
+    .notice-banner {
+      padding: 13px 16px; border-radius: 12px; margin-bottom: 20px;
+      display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      background: rgba(0, 180, 255, 0.14); border: 1.5px solid rgba(0, 180, 255, 0.55); color: #e0f2fe;
+    }
+    .notice-pill {
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--cyan-deep); color: #fff; margin-right: 8px;
+    }
+    .hero-grid {
       display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
     }
-    @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
     .hero img { width: 100%; border-radius: 14px; border: 2px solid var(--cyan); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
     .hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; color: #fff; }
-    .hero p { margin: 0 0 18px; color: #cbd5e1; font-size: 15.5px; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero p { margin: 0 0 18px; color: #cbd5e1; font-size: 15px; }
+    .hero-btns { display: flex; gap: 11px; flex-wrap: wrap; }
     .btn {
-      display: inline-block; padding: 11px 18px; border-radius: 9px; border: none;
-      font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+      display: inline-block; padding: 10px 17px; border-radius: 9px; border: none;
+      font-weight: 800; font-size: 13.5px; cursor: pointer; text-decoration: none;
     }
     .btn-cyan { background: var(--cyan-deep); color: #fff; border: 1.5px solid var(--cyan); }
     .btn-green { background: var(--green); color: #fff; }
     .btn-gold { background: var(--gold); color: var(--navy); }
 
-    .wrap { max-width: 1140px; margin: 28px auto; padding: 0 20px 60px; }
-    .sec-title {
-      font-size: 22px; font-weight: 800; color: var(--navy);
-      margin: 28px 0 14px; border-left: 5px solid var(--cyan-deep); padding-left: 12px;
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px;
     }
+    @media (max-width: 780px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: rgba(9, 43, 104, 0.72); border: 1px solid rgba(0, 180, 255, 0.38);
+      border-radius: 10px; padding: 12px 15px;
+    }
+    .stat-val { font-size: 19px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 12px; color: #7dd3fc; margin-top: 2px; }
+
+    .wrap { max-width: 1140px; margin: 26px auto; padding: 0 20px 60px; }
+    .sec-title {
+      font-size: 21px; font-weight: 800; color: var(--navy);
+      margin: 28px 0 14px; border-left: 5px solid var(--cyan-deep); padding-left: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .sec-title small { font-size: 12.5px; font-weight: 700; color: var(--muted); }
     .spotlight {
       background: linear-gradient(135deg, #04153b 0%, #092b68 100%);
-      color: #e4ecf6;
-      border: 2px solid var(--cyan);
-      border-radius: 14px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
+      color: #e4ecf6; border: 2px solid var(--cyan); border-radius: 14px; padding: 20px 24px; margin-bottom: 22px;
     }
-    .spotlight h2 { margin: 0 0 8px; color: var(--gold); font-size: 21px; }
+    .spotlight h2 { margin: 0 0 8px; color: var(--gold); font-size: 20px; }
+
+    .bn-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    @media (max-width: 860px) { .bn-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .bn-steps { grid-template-columns: 1fr; } }
+    .bn-step {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px; padding: 15px;
+    }
+    .bn-num {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--navy); color: #7dd3fc; margin-bottom: 7px;
+    }
+    .bn-step h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--navy); }
+    .bn-step p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 22px; }
     @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
     .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 24px; }
     .mod-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 15px 16px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px; padding: 15px 16px;
     }
     .mod-card.free-card {
-      background: #deefe3;
-      border-color: #6ab581;
-      border-left: 5px solid var(--green);
+      background: #deefe3; border-color: #6ab581; border-left: 5px solid var(--green);
     }
     .mod-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .mod-cat { font-size: 11.5px; font-weight: 800; color: var(--muted); }
@@ -125,11 +152,33 @@
     .mod-title { font-weight: 800; font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
     .mod-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
 
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn {
+      padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--inset); color: var(--navy); font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); border-color: var(--cyan); color: #fff; }
+    .updates-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .update-item {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 18px 20px;
+    }
+    .update-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
+    .tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .tag-UPGRADE { background: #cde7fa; color: #04153b; border: 1px solid #0088e8; }
+    .tag-FEATURE { background: var(--green-bg); color: #115e2b; border: 1px solid #6ab581; }
+    .tag-FIX { background: var(--amber-bg); color: var(--amber); border: 1px solid #d1a968; }
+    .update-item h3 { margin: 4px 0 6px; font-size: 16px; color: var(--navy); border: none; padding: 0; }
+    .update-item p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+    .update-item ul { margin: 0; padding-left: 19px; font-size: 13px; color: var(--text); }
+    .update-item li { margin-bottom: 4px; }
+
+    .speed-box { padding: 13px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--inset); margin-bottom: 12px; }
+    .speed-fast { background: #d4edd9; border-color: #22a84e; border-left: 5px solid #1d8a42; color: #0e4a23; }
+    .speed-slow { background: #f4e3c3; border-color: #d97706; border-left: 5px solid #b45309; color: #6b3402; }
+    .speed-down { background: #f5dcdc; border-color: #dc2626; border-left: 5px solid #991b1b; color: #7f1d1d; }
+
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 22px;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 20px 22px;
     }
     .card h3 { margin: 0 0 12px; color: var(--navy); font-size: 18px; border-bottom: 1.5px solid var(--inset); padding-bottom: 8px; }
     .price-tag { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
@@ -156,26 +205,37 @@
     </div>
     <nav class="nav-links">
       <a href="#all-features">ফ্রি ও PRO ফিচার</a>
-      <a href="#pricing">প্ল্যান ও নিয়ম</a>
+      <a href="#guide">ব্যবহার বিধি</a>
+      <a href="#updates">আপডেট ও পরিবর্তন</a>
       <a href="#warnings">সতর্কবার্তা</a>
-      <a href="#support">24/7 সহায়তা</a>
-      <span class="pill-247"><span class="dot-green"></span> 24/7 Support Desk Active</span>
+      <a href="#support">সাপোর্ট ও স্পিড</a>
+      <span class="pill-hours"><span class="dot-green"></span> সহায়তা: সকাল ৯:০০ – রাত ২:০০</span>
     </nav>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div>
-        <h1>BhumiSetu — Your Bridge to <span style="color:var(--gold);">Banglarbhumi</span></h1>
-        <p>দাগ, খতিয়ান ও আবেদন স্ট্যাটাস A4 PDF প্রিন্ট <strong>সর্বদা ফ্রি (Unlocked)</strong>। PRO ₹699 (১ মাস)-এ লগইন ও ওটিপি ফিক্স, এক মোবাইল নম্বরে ৩+ মিউটেশন এবং সকল ১৪+ অটোমেশন এক কী-তেই আনলক হয়।</p>
-        <div class="hero-btns">
-          <a class="btn btn-green" href="#all-features">সকল ফিচার দেখুন</a>
-          <a class="btn btn-cyan" href="#support">24/7 টেলিগ্রাম সাপোর্ট</a>
-          <a class="btn btn-gold" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener">@BhumiSetu_bot ↗</a>
+      <div id="bsNoticeMount"></div>
+      <div class="hero-grid">
+        <div>
+          <h1>BhumiSetu — Your Bridge to <span style="color:var(--gold);">Banglarbhumi</span></h1>
+          <p>দাগ, খতিয়ান ও আবেদন স্ট্যাটাস A4 PDF প্রিন্ট <strong>সর্বদা ফ্রি (Unlocked)</strong>। PRO ₹699 (১ মাস)-এ লগইন ও ওটিপি ফিক্স, এক মোবাইল নম্বরে ৩+ মিউটেশন, মাল্টিপল অ্যাপ্লিকেশন এবং ক্রস-ব্রাউজার কপি-পেস্ট এক কী-তেই আনলক।</p>
+          <div class="hero-btns">
+            <a class="btn btn-green" href="#all-features">সকল ফিচার দেখুন</a>
+            <a class="btn btn-cyan" href="#updates">আপগ্রেড ইতিহাস</a>
+            <a class="btn btn-gold" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener">@BhumiSetu_bot ↗</a>
+          </div>
+        </div>
+        <div>
+          <img src="assets/brand-banner.jpg" alt="BhumiSetu Brand Banner">
         </div>
       </div>
-      <div>
-        <img src="assets/brand-banner.jpg" alt="BhumiSetu Brand Banner">
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val">₹0 (আজীবন)</div><div class="stat-lbl">দাগ, খতিয়ান ও স্ট্যাটাস প্রিন্ট</div></div>
+        <div class="stat-card"><div class="stat-val">₹699 / ১ মাস</div><div class="stat-lbl">সকল PRO টুলস ১ কী-তে আনলক</div></div>
+        <div class="stat-card"><div class="stat-val">ন্যূনতম ৩+ আবেদন</div><div class="stat-lbl">এক মোবাইল নম্বরে ওটিপি সুরক্ষিত</div></div>
+        <div class="stat-card"><div class="stat-val">৯:০০ AM – ২:০০ AM</div><div class="stat-lbl">লাইভ সাপোর্ট ও সার্ভার মনিটর</div></div>
       </div>
     </div>
   </section>
@@ -183,192 +243,186 @@
   <main class="wrap">
     <section class="spotlight">
       <h2>★ বিশেষ আকর্ষণ: একটি মোবাইল নম্বরে একাধিক (ন্যূনতম ৩+) মিউটেশন আবেদন</h2>
-      <p style="margin:0;">ওটিপি সেশন অক্ষুণ্ণ রেখে একই মোবাইল নম্বরে একাধিক মিউটেশন আবেদন, লগইন ও ওটিপি ফিক্স, ২০২৬/২০২৭ কেস নম্বর, এক্সেল বাল্ক এবং মাল্টি-প্রোফাইল ১-ক্লিক সাবমিট সুবিধা — কোনো জটিল সেটিংস ছাড়াই ১টি কী দিয়ে সরাসরি আনলক।</p>
+      <p style="margin:0;">ওটিপি সেশন অক্ষুণ্ণ রেখে একই মোবাইল নম্বরে একাধিক মিউটেশন আবেদন, লগইন ও ওটিপি ফিক্স, ২০২৬/২০২৭ কেস নম্বর, এক্সেল বাল্ক, মাল্টিপল অ্যাপ্লিকেশন ও ক্রস-ব্রাউজার কপি-পেস্ট — আলাদা সেটিংসের ঝামেলা ছাড়াই ১টি কী দিয়ে সরাসরি আনলক।</p>
     </section>
 
-    <h2 id="all-features" class="sec-title">সকল ফিচারের তালিকা (Unlocked Free বনাম 🔒 PRO ₹699 / ১ মাস)</h2>
+    <h2 id="guide" class="sec-title">সহজ বাংলা ব্যবহার বিধি (৪টি ধাপ) <small>এক পিসিতে একাধিক ব্রাউজার সেশন সাপোর্ট করে</small></h2>
+    <div class="bn-steps">
+      <div class="bn-step">
+        <span class="bn-num">ধাপ ১ • ফ্রি প্রিন্ট</span>
+        <h4>আজীবন ফ্রি ব্যবহার</h4>
+        <p>দাগ, খতিয়ান ও স্ট্যাটাস পাতা খুলে <strong>প্রিন্ট PDF (ফ্রি)</strong> বাটনে ক্লিক করুন। ফ্রি মোডে সার্ভার স্পিডও রঙসহ দেখতে পাবেন।</p>
+      </div>
+      <div class="bn-step">
+        <span class="bn-num">ধাপ ২ • কী অ্যাক্টিভেট</span>
+        <h4>Device ID দিয়ে আনলক</h4>
+        <p>PRO ₹699 ট্যাব থেকে আপনার <strong>BS-XXXXXXXX ডিভাইস আইডি</strong> পাঠিয়ে <strong>BS2-...</strong> কী নিন ও পেস্ট করুন।</p>
+      </div>
+      <div class="bn-step">
+        <span class="bn-num">ধাপ ৩ • ওটিপি-সুরক্ষিত নিয়ম</span>
+        <h4>৩+ মিউটেশনের সঠিক ক্রম</h4>
+        <p>ফর্মে আগে <strong>Mobile + OTP</strong> ও <strong>PDF</strong> যুক্ত করুন — তারপর এক্সেল বাল্ক বা ক্রস-ব্রাউজার পেস্ট ব্যবহার করুন।</p>
+      </div>
+      <div class="bn-step">
+        <span class="bn-num">ধাপ ৪ • লাইভ সহায়তা</span>
+        <h4>সকাল ৯ AM – রাত ২ AM</h4>
+        <p>সক্রিয় PRO ব্যবহারকারীরা বাংলারভূমি পাতা থেকেই সরাসরি টেলিগ্রাম চ্যাটে প্রশ্ন ও উত্তর (২-ওয়ে) পেতে পারবেন।</p>
+      </div>
+    </div>
+
+    <h2 id="all-features" class="sec-title">সকল ফিচারের তালিকা <small>Unlocked Free বনাম 🔒 PRO ₹699 / ১ মাস</small></h2>
     <div class="mod-grid">
       <div class="mod-card free-card">
         <div class="mod-top"><span class="mod-cat">কোর প্রিন্ট</span><span class="badge-free">✓ সর্বদা ফ্রি (Unlocked)</span></div>
         <div class="mod-title">১. দাগ, খতিয়ান ও স্ট্যাটাস A4 PDF প্রিন্ট</div>
-        <p class="mod-desc">বাংলারভূমি পোর্টালে দাগ, খতিয়ান এবং আবেদন স্ট্যাটাসের পরিষ্কার A4 প্রিন্ট ও 'ব্যক্তি/শ্রেণি' সারি পরিষ্কার — আজীবন ফ্রি, কোনো লাইসেন্স লাগে না।</p>
+        <p class="mod-desc">দাগ, খতিয়ান ও আবেদন স্ট্যাটাসের পরিষ্কার A4 প্রিন্ট এবং 'ব্যক্তি/শ্রেণি' সারি পরিষ্কারকরণ — চিরকাল ফ্রি।</p>
+      </div>
+
+      <div class="mod-card free-card">
+        <div class="mod-top"><span class="mod-cat">ফ্রি মনিটর</span><span class="badge-free">✓ ফ্রি-তেও দৃশ্যমান</span></div>
+        <div class="mod-title">২. বাংলারভূমি রঙিন সার্ভার স্পিড মনিটর</div>
+        <p class="mod-desc">সবুজ (Fast), হলুদ (Slow) ও লাল (Offline) রঙসহ রিয়েল-টাইম সার্ভার স্পিড ও বিস্তারিত অবস্থা ফ্রি মোডেও দেখা যায়।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">প্রধান সুবিধা</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">২. এক মোবাইল নম্বরে একাধিক (৩+) মিউটেশন</div>
-        <p class="mod-desc">ওটিপি সেশন নিরাপদ রেখে একই মোবাইল নম্বরে ন্যূনতম ৩+ মিউটেশন আবেদন প্রস্তুত করার সহায়ক ফ্লো।</p>
+        <div class="mod-title">৩. এক মোবাইল নম্বরে একাধিক (৩+) মিউটেশন</div>
+        <p class="mod-desc">ওটিপি সেশন নিরাপদ রেখে একই মোবাইল নম্বরে ন্যূনতম ৩+ মিউটেশন আবেদন প্রস্তুত করার সহায়ক।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">সেশন ও লগইন</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৩. অটো-লগইন ও ওটিপি সেশন ফিক্স</div>
+        <div class="mod-title">৪. অটো-লগইন ও ওটিপি সেশন ফিক্স</div>
         <p class="mod-desc">বাংলারভূমি লগইন ও ওটিপি ফর্মের সেশন সমস্যা সমাধান এবং লাইভ সেশন গার্ড।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">বাল্ক এন্ট্রি</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৪. এক্সেল (.xlsx/.csv) বাল্ক মিউটেশন</div>
+        <div class="mod-title">৫. এক্সেল (.xlsx/.csv) বাল্ক মিউটেশন</div>
         <p class="mod-desc">অফলাইন ৪৩,০৭১ মৌজা ডেটাসহ এক্সেল শিট থেকে পরপর একাধিক মিউটেশন আবেদন অটো-ফিল করে।</p>
       </div>
 
       <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">মাল্টি-প্রোফাইল</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৫. মাল্টি-প্রোফাইল ১-ক্লিক সাবমিট ব্রিজ</div>
-        <p class="mod-desc">কী সক্রিয় করার পর আনলক হয় — একাধিক ক্রোম প্রোফাইলে ফর্ম প্রস্তুত করে এক ক্লিকে সব রেডি আবেদন সাবমিট।</p>
+        <div class="mod-top"><span class="mod-cat">মাল্টিপল অ্যাপ্লিকেশন</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
+        <div class="mod-title">৬. মাল্টিপল অ্যাপ্লিকেশন ১-ক্লিক সাবমিট ব্রিজ</div>
+        <p class="mod-desc">কী চালু হলে আনলক হয় — একাধিক ব্রাউজার সেশনে ফর্ম প্রস্তুত করে এক ক্লিকে সব রেডি আবেদন সাবমিট।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">কেস স্ট্যাটাস</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৬. ২০২৬ / ২০২৭ কেস নম্বর ও কপি মেমোরি</div>
-        <p class="mod-desc">MN/CN/WR-এ ২০২৬ ও ২০২৭ সাল সিলেক্টর, অটো প্রিফিক্স এবং দ্রুত Copy Case No বোতাম ও মেমোরি।</p>
+        <div class="mod-title">৭. ২০২৬ / ২০২৭ কেস নম্বর ও কপি মেমোরি</div>
+        <p class="mod-desc">MN/CN/WR-এ ২০২৬ ও ২০২৭ সাল সিলেক্টর, অটো প্রিফিক্স এবং দ্রুত Copy Case No বোতাম।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">লোকেশন</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৭. জেলা, ব্লক, মৌজা ও RO অটো-সিলেক্ট</div>
-        <p class="mod-desc">আপনার নির্ধারিত জেলা, ব্লক, মৌজা এবং রেজিস্ট্রি অফিস মনে রাখে ও স্বয়ংক্রিয়ভাবে নির্বাচন করে।</p>
+        <div class="mod-title">৮. জেলা, ব্লক, মৌজা ও RO অটো-সিলেক্ট</div>
+        <p class="mod-desc">আপনার নির্ধারিত জেলা, ব্লক, মৌজা ও রেজিস্ট্রি অফিস মনে রাখে ও স্বয়ংক্রিয়ভাবে বসায়।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">খোঁজ</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৮. দ্রুত মৌজা সার্চ ফিল্টার (J.L. ও নাম)</div>
-        <p class="mod-desc">J.L. নম্বর বা মৌজার নাম টাইপ করে সাথে সাথে সঠিক মৌজা বেছে নেওয়ার সার্চ বক্স।</p>
+        <div class="mod-title">৯. দ্রুত মৌজা সার্চ ফিল্টার (J.L. ও নাম)</div>
+        <p class="mod-desc">J.L. নম্বর বা মৌজার নাম লিখে সাথে সাথে সঠিক মৌজা বেছে নেওয়ার সার্চ ফিল্টার।</p>
       </div>
 
       <div class="mod-card">
         <div class="mod-top"><span class="mod-cat">অটো-ফিল</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">৯. পর্চা ও ম্যাপ (ROR / PI) অটো-ফিল</div>
-        <p class="mod-desc">আবেদনকারীর নাম, অভিভাবকের নাম ও ঠিকানা দ্রুত পূরণ করে।</p>
+        <div class="mod-title">১০. পর্চা ও ম্যাপ (ROR / PI) ও মিউটেশন অটো-ফিল</div>
+        <p class="mod-desc">আবেদনকারী, বিক্রেতা, মোবাইল, ইমেইল, জমির ধরন ও উদ্দেশ্য দ্রুত পূরণ করে।</p>
       </div>
 
       <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">অটো-ফিল</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১০. মিউটেশন বিক্রেতা ও দাগ ডিফল্ট অটো-ফিল</div>
-        <p class="mod-desc">বিক্রেতার তথ্য, মোবাইল, ইমেইল, জমির ধরন, একক ও উদ্দেশ্য এক ক্লিকে পূরণ করে।</p>
+        <div class="mod-top"><span class="mod-cat">ক্রস-ব্রাউজার</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
+        <div class="mod-title">১১. ক্রস-ব্রাউজার (Cross Browser) কপি ও পেস্ট</div>
+        <p class="mod-desc">OTP সুরক্ষিত নিয়মে এক ব্রাউজার সেশন থেকে ফর্ম কপি করে অন্য ব্রাউজার সেশনে নিরাপদে পেস্ট করুন।</p>
       </div>
 
       <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">কপি-পেস্ট</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১১. ক্রস-প্রোফাইল ফর্ম কপি ও পেস্ট</div>
-        <p class="mod-desc">OTP সুরক্ষিত নিয়মে এক ক্রোম প্রোফাইল থেকে ফর্ম কপি করে অন্য প্রোফাইলে নিরাপদে পেস্ট করুন।</p>
+        <div class="mod-top"><span class="mod-cat">দলিল ও ভিউ</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
+        <div class="mod-title">১২. ৬-সংখ্যার দলিল, প্রশস্ত টেবিল ও রিসেট</div>
+        <p class="mod-desc">দলিল নম্বর ফরম্যাটিং, প্রশস্ত দাগ টেবিল, অটো কোড ফিল, GRN ও ১-ক্লিক সেশন রিসেট।</p>
       </div>
 
       <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">দলিল ও দাগ</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১২. ৬-সংখ্যার দলিল ও মিউটেশন সহায়ক</div>
-        <p class="mod-desc">দলিল নম্বর ৬-সংখ্যায় ফরম্যাট, Solve Deed বোতাম এবং পপ-আপ গাইডেন্স।</p>
-      </div>
-
-      <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">টেবিল ভিউ</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১৩. পরিষ্কার পোর্টাল ভিউ ও প্রশস্ত টেবিল</div>
-        <p class="mod-desc">বাড়তি পপ-আপ সরিয়ে দাগ, রিমার্কস ও কেস টেবিল প্রশস্ত ও পরিষ্কার দেখায়।</p>
-      </div>
-
-      <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">সেশন ও লগইন</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১৪. এক-ক্লিক সেশন রিসেট ও অটো কোড ফিল</div>
-        <p class="mod-desc">পরবর্তী ব্যাচের আগে দ্রুত লগআউট/সেশন রিসেট ও পোর্টাল ভেরিফিকেশন কোড অটো-ফিল।</p>
-      </div>
-
-      <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">জিআরএন</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১৫. জিআরএন (GRN) পপ-আপ ও PDF সহায়ক</div>
-        <p class="mod-desc">GRN পেমেন্ট ও সার্চ কনফার্মেশন এবং রসিদ PDF ডাউনলোড দ্রুত সম্পন্ন করে।</p>
-      </div>
-
-      <div class="mod-card">
-        <div class="mod-top"><span class="mod-cat">24/7 সহায়তা</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
-        <div class="mod-title">১৬. ইন-পোর্টাল ২৪/৭ লাইভ টেলিগ্রাম সাপোর্ট</div>
-        <p class="mod-desc">বাংলারভূমি পাতায় ফ্লোটিং সাপোর্ট ডেস্ক (ফ্রি-তে স্ট্যাটাস দেখা যায়; সরাসরি বার্তা পাঠাতে PRO কী প্রয়োজন)।</p>
+        <div class="mod-top"><span class="mod-cat">লাইভ সহায়তা</span><span class="badge-lock">🔒 PRO ₹699 / ১ মাস</span></div>
+        <div class="mod-title">১৩. ২-ওয়ে লাইভ টেলিগ্রাম সাপোর্ট (9 AM – 2 AM)</div>
+        <p class="mod-desc">সকাল ৯টা থেকে রাত ২টা পর্যন্ত পোর্টালের প্যানেল থেকেই সরাসরি টেলিগ্রামে বার্তা পাঠানো ও উত্তর পাওয়া যায়।</p>
       </div>
     </div>
 
-    <h2 id="pricing" class="sec-title">প্ল্যান, তথ্য ও ব্যবহার পদ্ধতি</h2>
-    <section class="grid-2">
-      <div class="card">
-        <h3>ফ্রি বনাম PRO ₹699 (১ মাস)</h3>
-        <div class="price-tag">PRO ₹699 <span style="font-size:14px;font-weight:700;color:var(--muted);">/ ১ মাস (৩০ দিন) • প্রিন্ট ফ্রি (₹0)</span></div>
-        <ul class="list">
-          <li><strong>ফ্রি সংস্করণ:</strong> দাগ, খতিয়ান ও আবেদন স্ট্যাটাস A4 প্রিন্ট আজীবন আনলকড।</li>
-          <li><strong>PRO কী:</strong> পপ-আপে <strong>BS2-...</strong> কী চালু করলেই উপরের সব ১৫টি টুলস একসাথে আনলক হয়ে যায় (আলাদা আলাদা সেটিংস সুইচের ঝামেলা নেই)।</li>
-          <li><strong>অটোমেশন বিরতি বোতাম:</strong> চাইলে ১ ক্লিকে PRO অটোমেশন সাময়িক বন্ধ রেখে শুধু ফ্রি প্রিন্ট ব্যবহার করতে পারবেন।</li>
-        </ul>
-      </div>
+    <h2 id="updates" class="sec-title">সর্বশেষ আপগ্রেড ও পরিবর্তন (Changelog) <small>যা যা পরিবর্তন ও উন্নত করা হয়েছে</small></h2>
+    <div class="filter-row">
+      <button type="button" class="filter-btn active" data-tag="ALL">সব আপডেট</button>
+      <button type="button" class="filter-btn" data-tag="UPGRADE">UPGRADE</button>
+      <button type="button" class="filter-btn" data-tag="FEATURE">FEATURE</button>
+    </div>
+    <div id="bsUpdatesList" class="updates-list"></div>
 
-      <div class="card">
-        <h3>অ্যাক্টিভেশন ও ওটিপি-সুরক্ষিত নিয়ম</h3>
-        <ul class="list">
-          <li><strong>ধাপ ১:</strong> এক্সটেনশন পপ-আপের <strong>PRO ₹699</strong> ট্যাব থেকে আপনার <strong>BS-XXXXXXXX ডিভাইস আইডি</strong> কপি করুন।</li>
-          <li><strong>ধাপ ২:</strong> প্রদত্ত <strong>BS2-...</strong> লাইসেন্স কী পেস্ট করে <strong>সব PRO টুলস আনলক করুন</strong> চাপুন।</li>
-          <li><strong>ধাপ ৩ (এক পিসিতে মাল্টি-প্রোফাইল):</strong> একই পিসির একাধিক ক্রোম প্রোফাইলে আপনার একই ডিভাইস আইডি থাকবে — তাই ১টি কী-তেই একাধিক প্রোফাইল চালানো যায়।</li>
-          <li><strong>ওটিপি টিপস:</strong> মিউটেশন ফর্মে আগে <strong>Mobile + OTP</strong> ও <strong>PDF</strong> যুক্ত করুন, তারপর Paste / Excel Fill করুন।</li>
-        </ul>
-      </div>
-    </section>
-
-    <h2 id="warnings" class="sec-title">সকল জরুরি সতর্কবার্তা (কেনার ও ব্যবহারের আগে অবশ্যই পড়ুন)</h2>
+    <h2 id="warnings" class="sec-title">সকল জরুরি সতর্কবার্তা (কেনার ও ব্যবহারের আগে পড়ুন)</h2>
     <section class="grid-2">
       <div class="warn-lic">
         <h3 style="margin-top:0;color:#7f1d1d;border-color:#cf8b8f;">⚠️ ১. লাইসেন্স, রিফান্ড ও ডিভাইস লক সতর্কবার্তা</h3>
         <ul class="list">
-          <li><strong>কোনো টাকা ফেরত নয় (No Refund Policy):</strong> একবার PRO ₹699 কী কিনলে বা সক্রিয় (`Activate`) করলে <strong>কোনো অবস্থাতেই টাকা ফেরত দেওয়া হবে না</strong>।</li>
-          <li><strong>এক পিসি / ডিভাইস লক:</strong> প্রতিটি কী আপনার নির্দিষ্ট <strong>BS-XXXXXXXX ডিভাইস আইডি</strong>-র সাথে লক থাকে — অন্য কম্পিউটার বা সিস্টেম ক্লক পিছিয়ে ব্যবহার করা যাবে না।</li>
-          <li><strong>মেয়াদ:</strong> ১ মাসের (৩০ দিন) প্ল্যান মেয়াদ শেষে স্বয়ংক্রিয়ভাবে ফ্রি প্রিন্ট মোডে ফিরে যাবে।</li>
+          <li><strong>কোনো টাকা ফেরত নয় (No Refund):</strong> একবার PRO ₹699 (১ মাস) কী কিনলে বা সক্রিয় করলে <strong>কোনো অবস্থাতেই টাকা ফেরত দেওয়া হবে না</strong>।</li>
+          <li><strong>ডিভাইস আইডি লক:</strong> প্রতিটি কী শুধুমাত্র আপনার নির্দিষ্ট <strong>BS-XXXXXXXX ডিভাইস আইডি</strong>-র সাথে যুক্ত — অন্য পিসিতে বা সিস্টেম ক্লক পিছিয়ে ব্যবহার করা যাবে না।</li>
+          <li><strong>মেয়াদ:</strong> ৩০ দিন মেয়াদ শেষে স্বয়ংক্রিয়ভাবে ফ্রি প্রিন্ট ও সার্ভার স্পিড মোডে ফিরে যাবে।</li>
         </ul>
       </div>
 
       <div class="warn-por">
         <h3 style="margin-top:0;color:#6b3402;border-color:#cfa564;">⚠️ ২. সরকারি পোর্টাল, আপডেট ও সার্ভার সতর্কবার্তা</h3>
         <ul class="list">
-          <li><strong>পোর্টাল আপডেট সতর্কতা:</strong> ভবিষ্যতে <strong>BanglarBhumi</strong> ওয়েবসাইটে কোনো পরিবর্তন, মেইনটেন্যান্স বা আপডেটের কারণে এক্সটেনশনের কোনো ফিচার কাজ না করলে বা বন্ধ হলে <strong>BhumiSetu বা ডেভেলপার দায়ী থাকবেন না</strong>।</li>
-          <li><strong>সরকারি অ্যাপ নয়:</strong> BhumiSetu একটি ব্যক্তিগত কর্মপ্রবাহ সহায়ক টুল; এটি পশ্চিমবঙ্গ সরকারের কোনো সরকারি সফটওয়্যার নয়।</li>
-          <li><strong>সার্ভার ও ওটিপি সীমা:</strong> ওটিপি আসা, আবেদন গ্রহণ বা সার্ভারের গতি সম্পূর্ণ সরকারি পোর্টালের নিজস্ব সার্ভারের উপর নির্ভরশীল।</li>
+          <li><strong>পোর্টাল আপডেট ঝুঁকি:</strong> ভবিষ্যতে <strong>BanglarBhumi</strong> ওয়েবসাইটে কোনো পরিবর্তন বা সরকারি আপডেটের কারণে কোনো ফিচার বন্ধ হলে <strong>BhumiSetu বা ডেভেলপার দায়ী থাকবেন না</strong>।</li>
+          <li><strong>সরকারি অ্যাপ নয়:</strong> BhumiSetu একটি ব্যক্তিগত কর্মপ্রবাহ সহায়ক এক্সটেনশন; এটি পশ্চিমবঙ্গ সরকারের কোনো সফটওয়্যার নয়।</li>
+          <li><strong>ওটিপি ও সার্ভার সীমা:</strong> ওটিপি আসা ও আবেদন গ্রহণ সম্পূর্ণ সরকারি সার্ভারের নিয়মের উপর নির্ভরশীল।</li>
         </ul>
       </div>
     </section>
 
-    <h2 id="support" class="sec-title">24/7 টেলিগ্রাম সহায়তা ও লাইভ পোর্টাল পরীক্ষা</h2>
+    <h2 id="support" class="sec-title">সার্ভার স্পিড মনিটর ও সাপোর্ট (সকাল ৯:০০ – রাত ২:০০)</h2>
     <section class="grid-2">
       <div class="card">
-        <h3>24/7 সহায়তা ও সরাসরি টেলিগ্রাম টিকিট</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin-top:0;">যেকোনো লগইন, ওটিপি, প্রিন্ট বা লাইসেন্স সমস্যার জন্য নিচের ফর্ম থেকে সরাসরি টেলিগ্রামে বার্তা পাঠান।</p>
+        <h3>বাংলারভূমি লাইভ সার্ভার স্পিড ও চ্যানেল</h3>
+        <div id="ghSpeedBox" class="speed-box">
+          <strong id="ghSpeedTitle">সার্ভার স্পিড দেখতে নিচের বোতামে ক্লিক করুন</strong>
+          <div id="ghSpeedDesc" style="font-size:13px;margin-top:4px;">সবুজ (দ্রুত), হলুদ (ধীর) ও লাল (ডাউন) রঙের মাধ্যমে বাংলারভূমি সার্ভারের বর্তমান অবস্থা দেখানো হবে।</div>
+        </div>
+        <div style="padding:11px 13px;border-radius:9px;background:var(--inset);border:1px solid var(--border);margin-bottom:12px;font-size:13.5px;">
+          <div><strong>লাইভ সাপোর্ট সময়:</strong> <span style="color:var(--green);font-weight:800;">সকাল ৯:০০ AM – রাত ২:০০ AM</span></div>
+          <div><strong>টেলিগ্রাম বট:</strong> <a href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener" style="color:var(--navy);font-weight:800;">@BhumiSetu_bot</a></div>
+          <div><strong>PRO অ্যাক্টিভেশন:</strong> পোর্টাল থেকে লাইভ সাপোর্ট চ্যাট PRO ₹699-এ চালু হয়</div>
+        </div>
+        <button id="ghPingPortalBtn" class="btn btn-green" type="button">এখনই সার্ভার স্পিড পরীক্ষা করুন ↻</button>
+      </div>
+
+      <div class="card">
+        <h3>PRO কী কেনা বা সহায়তা বার্তা (৯ AM – ২ AM)</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">নতুন PRO ₹699 কী নিতে বা যেকোনো প্রশ্নে আপনার Device ID লিখে নিচ থেকে টেলিগ্রামে পাঠান।</p>
         <div class="field"><label for="supDeviceId">আপনার ডিভাইস আইডি (Device ID)</label><input id="supDeviceId" placeholder="BS-XXXXXXXX"></div>
         <div class="field">
-          <label for="supTopic">সমস্যার ধরন</label>
+          <label for="supTopic">বিষয়</label>
           <select id="supTopic">
-            <option value="PRO কী ও অ্যাক্টিভেশন">PRO ₹699 (১ মাস) কী অ্যাক্টিভেশন</option>
+            <option value="PRO কী ও অ্যাক্টিভেশন">PRO ₹699 (১ মাস) কী কেনা / অ্যাক্টিভেশন</option>
             <option value="লগইন ও ওটিপি ফিক্স">লগইন ও ওটিপি ফিক্স</option>
             <option value="এক নম্বরে একাধিক মিউটেশন">এক মোবাইল নম্বরে ৩+ মিউটেশন / এক্সেল বাল্ক</option>
             <option value="ফ্রি দাগ ও খতিয়ান প্রিন্ট">দাগ ও খতিয়ান ফ্রি প্রিন্ট</option>
             <option value="Other">অন্যান্য (Other)</option>
           </select>
         </div>
-        <div class="field"><label for="supDetails">বিস্তারিত বিবরণ</label><textarea id="supDetails" rows="3" placeholder="আপনার সমস্যা লিখুন (পাসওয়ার্ড লিখবেন না)..."></textarea></div>
+        <div class="field"><label for="supDetails">বিস্তারিত</label><textarea id="supDetails" rows="3" placeholder="আপনার বার্তা লিখুন (পাসওয়ার্ড লিখবেন না)..."></textarea></div>
         <button id="supBuildBtn" class="btn btn-cyan" type="button">টেলিগ্রামে পাঠান ও কপি করুন</button>
-        <a id="supTgBotLink" class="btn btn-gold" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener" style="margin-left:8px;display:inline-block;">@BhumiSetu_bot খুলুন ↗</a>
+        <a id="supTgBotLink" class="btn btn-gold" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener" style="margin-left:8px;display:inline-block;">@BhumiSetu_bot ↗</a>
         <div id="supResult" style="margin-top:10px;font-weight:700;color:var(--green);"></div>
-      </div>
-
-      <div class="card">
-        <h3>সাপোর্ট চ্যানেল ও রিয়েল-টাইম অবস্থা</h3>
-        <div style="padding:12px;border-radius:9px;background:var(--inset);border:1px solid var(--border);margin-bottom:12px;">
-          <div><strong>সাপোর্ট সময়:</strong> <span style="color:var(--green);font-weight:800;">২৪ ঘণ্টা / ৭ দিন (24/7 Active)</span></div>
-          <div><strong>টেলিগ্রাম বট:</strong> <a href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener" style="color:var(--navy);font-weight:800;">@BhumiSetu_bot</a></div>
-          <div><strong>সংস্করণ:</strong> BhumiSetu v1.0.0</div>
-          <div><strong>প্ল্যান:</strong> Plot/Khatian Print (Free) • PRO ₹699 / ১ মাস</div>
-        </div>
-        <button id="ghPingPortalBtn" class="btn btn-green" type="button">বাংলারভূমি পোর্টাল পরীক্ষা করুন</button>
-        <div id="ghPingStatus" style="margin-top:10px;font-size:13.5px;color:var(--muted);"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    BhumiSetu v1.0.0 — Your Bridge to Banglarbhumi • Independent Land Records Toolset (Not affiliated with Govt. of West Bengal)
+    BhumiSetu v1.0.0 — Your Bridge to Banglarbhumi • Support Hours: 9:00 AM – 2:00 AM • Independent Toolset (Not affiliated with Govt. of West Bengal)
   </footer>
 
+  <script src="updates-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
