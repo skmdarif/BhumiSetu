@@ -38,9 +38,9 @@
         <div class="update-head">
           <div>
             <span class="tag tag-${escapeHtml(u.tag)}">${escapeHtml(u.tag)}</span>
-            <strong style="margin-left:8px;font-size:12.5px;color:#092b68;">${escapeHtml(u.version)}</strong>
+            <strong style="margin-left:8px;font-size:12.5px;color:#7dd3fc;">${escapeHtml(u.version)}</strong>
           </div>
-          <span style="font-size:12px;color:#394d6e;font-weight:700;">${escapeHtml(u.date)}</span>
+          <span style="font-size:12px;color:#94a3b8;font-weight:700;">${escapeHtml(u.date)}</span>
         </div>
         <h3>${escapeHtml(u.title)}</h3>
         <p>${escapeHtml(u.summary)}</p>
@@ -75,7 +75,7 @@
       return;
     }
 
-    const formatted = `[BhumiSetu v1.0.0 • Support 9AM-2AM]\nDevice ID: ${dev}\nTopic: ${topic}\nMessage: ${details}`;
+    const formatted = `[BhumiSetu v1.0.1 • Support 9AM-2AM]\nDevice ID: ${dev}\nTopic: ${topic}\nMessage: ${details}`;
     try { await navigator.clipboard.writeText(formatted); } catch { }
 
     if (/^https:\/\//i.test(SUPPORT_RELAY_URL)) {
